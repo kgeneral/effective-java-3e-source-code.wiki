@@ -1,0 +1,12 @@
+hashCode = object(instance) hash 를 의미. collection 등에서 instance 의 identity 를 구분할 때 쓰인다 생각하면 됨.
+
+{{{
+    @Override public int hashCode() {
+        int result = Short.hashCode(areaCode);
+        result = 31 * result + Short.hashCode(prefix);
+        result = 31 * result + Short.hashCode(lineNum);
+        return result;
+    }
+}}}
+
+31 = odd and prime, 31 * i = (i << 5)  - i
